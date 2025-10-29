@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	// Проверяем количество аргументов
+
 	if len(os.Args) < 3 {
 		fmt.Println("Использование: go run main.go <OPERATION> <NUMBERS>")
 		fmt.Println("OPERATION: AVG (среднее), SUM (сумма), MED (медиана)")
@@ -20,11 +20,9 @@ func main() {
 	operation := strings.ToUpper(os.Args[1])
 	numbersStr := os.Args[2]
 
-	// Разбиваем строку на числа
 	strNumbers := strings.Split(numbersStr, ",")
 	numbers := make([]float64, len(strNumbers))
 
-	// Конвертируем строки в числа
 	for i, str := range strNumbers {
 		num, err := strconv.ParseFloat(strings.TrimSpace(str), 64)
 		if err != nil {
@@ -34,7 +32,6 @@ func main() {
 		numbers[i] = num
 	}
 
-	// Выполняем операцию
 	switch operation {
 	case "AVG":
 		result := calculateAverage(numbers)
@@ -51,13 +48,11 @@ func main() {
 	}
 }
 
-// calculateAverage вычисляет среднее значение
 func calculateAverage(numbers []float64) float64 {
 	sum := calculateSum(numbers)
 	return sum / float64(len(numbers))
 }
 
-// calculateSum вычисляет сумму
 func calculateSum(numbers []float64) float64 {
 	var sum float64
 	for _, num := range numbers {
