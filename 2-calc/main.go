@@ -61,18 +61,17 @@ func calculateSum(numbers []float64) float64 {
 	return sum
 }
 
-// calculateMedian вычисляет медиану
 func calculateMedian(numbers []float64) float64 {
-	// Создаем копию чтобы не менять оригинальный slice
+
 	sorted := make([]float64, len(numbers))
 	copy(sorted, numbers)
 	sort.Float64s(sorted)
 
 	n := len(sorted)
 	if n%2 == 0 {
-		// Четное количество - среднее двух центральных
+
 		return (sorted[n/2-1] + sorted[n/2]) / 2
 	}
-	// Нечетное количество - центральный элемент
+
 	return sorted[n/2]
 }
